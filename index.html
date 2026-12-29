@@ -7,7 +7,6 @@
   <meta name="description" content="Explore luxury home interiors by R3 Interior, from a sunlit courtyard house to a coastal retreat. Discover rooms, materials and residential design services.">
   <title>R3 Interior — Luxury Home Interiors</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/images/salon.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
 </head>
@@ -42,16 +41,34 @@
     <section class="hero" id="home" aria-label="Featured interiors" aria-roledescription="carousel">
       <div class="scenes">
         <div class="scene active">
-          <img width="1672" height="941" src="assets/images/salon.webp" fetchpriority="high" alt="A wave of glowing crystal leaves above an ivory sofa and a marble fireplace at dusk">
-          <img width="1672" height="941" src="assets/images/salon-day.webp" fetchpriority="low" aria-hidden="true" alt="Sunlight falls through the garden onto the veined marble wall behind the ivory sofa">
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" srcset="assets/images/phone/salon.webp">
+            <img width="1672" height="941" src="assets/images/screen/salon.webp" data-full="assets/images/salon.webp" decoding="async" class="visible" fetchpriority="high" alt="A wave of glowing crystal leaves above an ivory sofa and a marble fireplace at dusk">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" data-srcset="assets/images/phone/salon-day.webp">
+            <img width="1672" height="941" data-src="assets/images/screen/salon-day.webp" data-full="assets/images/salon-day.webp" decoding="async" aria-hidden="true" alt="Sunlight falls through the garden onto the veined marble wall behind the ivory sofa">
+          </picture>
         </div>
         <div class="scene" aria-hidden="true">
-          <img width="1672" height="941" src="assets/images/bedroom-dusk.webp" fetchpriority="low" alt="Amber pendants light a fluted walnut headboard as dusk settles over the palms">
-          <img width="1672" height="941" src="assets/images/bedroom.webp" fetchpriority="low" aria-hidden="true" alt="An airy bedroom with ivory linen and a fluted walnut headboard overlooking palms">
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" data-srcset="assets/images/phone/bedroom-dusk.webp">
+            <img width="1672" height="941" data-src="assets/images/screen/bedroom-dusk.webp" data-full="assets/images/bedroom-dusk.webp" decoding="async" alt="Amber pendants light a fluted walnut headboard as dusk settles over the palms">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" data-srcset="assets/images/phone/bedroom.webp">
+            <img width="1672" height="941" data-src="assets/images/screen/bedroom.webp" data-full="assets/images/bedroom.webp" decoding="async" aria-hidden="true" alt="An airy bedroom with ivory linen and a fluted walnut headboard overlooking palms">
+          </picture>
         </div>
         <div class="scene" aria-hidden="true">
-          <img width="1672" height="941" src="assets/images/kitchen-dusk.webp" fetchpriority="low" alt="Glass pendants illuminate a marble island looking out over city lights">
-          <img width="1672" height="941" src="assets/images/kitchen.webp" fetchpriority="low" aria-hidden="true" alt="An open kitchen with a sculpted marble island and hand-finished wooden stools">
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" data-srcset="assets/images/phone/kitchen-dusk.webp">
+            <img width="1672" height="941" data-src="assets/images/screen/kitchen-dusk.webp" data-full="assets/images/kitchen-dusk.webp" decoding="async" alt="Glass pendants illuminate a marble island looking out over city lights">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 2/3)" data-srcset="assets/images/phone/kitchen.webp">
+            <img width="1672" height="941" data-src="assets/images/screen/kitchen.webp" data-full="assets/images/kitchen.webp" decoding="async" aria-hidden="true" alt="An open kitchen with a sculpted marble island and hand-finished wooden stools">
+          </picture>
         </div>
       </div>
       <div class="wrap hero-contents">
@@ -85,15 +102,15 @@
       <h2>Selected <em>residences</em></h2>
       <div class="portfolio">
         <button class="project" data-project="0" data-room="1">
-          <span class="frame"><img src="assets/images/dining.webp" srcset="assets/images/dining-720.webp 720w, assets/images/dining.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Cane dining chairs beneath glass pendants in a sunlit courtyard villa"></span>
+          <span class="frame"><img data-src="assets/images/screen/dining.webp" data-full="assets/images/dining.webp" data-thumb="assets/images/thumb/dining.webp" width="1122" height="1402" loading="lazy" alt="Cane dining chairs beneath glass pendants in a sunlit courtyard villa"></span>
           <span class="project-label"><span>Aranya House <small>Jaipur &nbsp; / &nbsp; Courtyard Villa</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
         </button>
         <button class="project" data-project="1" data-room="1">
-          <span class="frame"><img src="assets/images/bath.webp" srcset="assets/images/bath-720.webp 720w, assets/images/bath.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Carved stone tub beside a secluded tropical garden"></span>
+          <span class="frame"><img data-src="assets/images/screen/bath.webp" data-full="assets/images/bath.webp" data-thumb="assets/images/thumb/bath.webp" width="1122" height="1402" loading="lazy" alt="Carved stone tub beside a secluded tropical garden"></span>
           <span class="project-label"><span>Palm Retreat <small>Goa &nbsp; / &nbsp; Coastal Home</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
         </button>
         <button class="project" data-project="2" data-room="1">
-          <span class="frame"><img src="assets/images/study.webp" srcset="assets/images/study-720.webp 720w, assets/images/study.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Leather reading chair and a brass lamp by a city window"></span>
+          <span class="frame"><img data-src="assets/images/screen/study.webp" data-full="assets/images/study.webp" data-thumb="assets/images/thumb/study.webp" width="1122" height="1402" loading="lazy" alt="Leather reading chair and a brass lamp by a city window"></span>
           <span class="project-label"><span>Skyline Residence <small>Mumbai &nbsp; / &nbsp; Penthouse</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
         </button>
       </div>
@@ -101,7 +118,7 @@
     <section id="services">
       <div class="wrap section split">
         <div class="service-photo" aria-hidden="true">
-          <img src="assets/images/living.webp" width="1672" height="941" loading="lazy" alt="">
+          <img data-src="assets/images/screen/living.webp" data-full="assets/images/living.webp" width="1672" height="941" loading="lazy" alt="">
         </div>
         <div class="services">
           <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Our expertise</p>
@@ -126,7 +143,7 @@
       </div>
     </section>
     <section class="wrap section split" id="studio">
-      <img loading="lazy" src="assets/images/studio.webp" srcset="assets/images/studio-720.webp 720w, assets/images/studio.webp 1122w" sizes="(max-width: 840px) 90vw, 40vw" width="1122" height="1402" alt="Walnut, marble and fabric samples arranged on a designer’s table beside a pencil sketch">
+      <img loading="lazy" data-src="assets/images/screen/studio.webp" data-full="assets/images/studio.webp" width="1122" height="1402" alt="Walnut, marble and fabric samples arranged on a designer’s table beside a pencil sketch">
       <div>
         <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Our studio</p>
         <h2>How do you<br> <em>live at home?</em></h2>

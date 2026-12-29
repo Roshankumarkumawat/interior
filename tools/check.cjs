@@ -5,6 +5,28 @@ const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 
+async function checkMobileImages(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+  page.setDefaultTimeout(5000);
+  const photos = [];
+  page.on("request", req => {
+    if (req.url().endsWith(".webp")) photos.push(new URL(req.url()).pathname.split("/images/").pop());
+  });
+  await page.goto(pathToFileURL(path.join(root, "index.html")).href);
+  const currentPhoto = ".hero:not([aria-busy]) .scene.active img.visible";
+  await page.locator(currentPhoto).evaluate(img => img.decode());
+  assert.deepEqual(photos, ["phone/salon.webp"], "Only the first room should download on mobile launch");
+  await page.evaluate(() => {
+    document.querySelector('[data-slide="1"]').click();
+    document.querySelector('[data-light="day"]').click();
+    document.querySelector('[data-slide="1"]').click();
+  });
+  await page.locator(currentPhoto).evaluate(img => img.decode());
+  assert.match(await page.locator(currentPhoto).evaluate(img => img.currentSrc), /\/phone\/kitchen\.webp$/);
+  await page.close();
+  console.log("Mobile image selection, initial downloads and rapid room changes passed");
+}
+
 async function check(browser, file) {
   const errors = [];
   const page = await browser.newPage({ reducedMotion: "reduce", hasTouch: true });
@@ -40,6 +62,7 @@ async function check(browser, file) {
     await page.click('[data-light="' + lighting + '"]');
     assert.equal(await page.getAttribute('[data-light="' + lighting + '"]', "aria-pressed"), "true");
     for (let i = 0; i < 3; i++) {
+      await page.waitForSelector(".hero:not([aria-busy]) .scene.active img.visible");
       await page.click("#featured-project");
       const matches = await page.evaluate(() => {
         const room = document.querySelector(".scene.active img:not([aria-hidden=true])");
@@ -115,6 +138,7 @@ async function check(browser, file) {
 (async () => {
   const browser = await chromium.launch({channel: "chrome", headless: true});
   try {
+    await checkMobileImages(browser);
     for (const file of ["index.html", "R3-Interior.html"]) await check(browser, file);
   } finally {
     await browser.close();

@@ -16,6 +16,8 @@
 
 पेज की मूल फ़ाइलें `index.html`, `style.css`, `site.js` और `assets/` हैं। मूल पेज भी ब्राउज़र में सीधे खुलेगा। `assets/fonts/` में Cormorant Garamond और DM Sans की लाइसेंस फ़ाइलें हैं।
 
+अगर आप `assets/images/` की मूल तस्वीरें बदलते हैं, तो पहली बार `npm ci --prefix tools` चलाएँ। फिर `node tools/images.cjs` से फ़ोन, डेस्कटॉप और थंबनेल की तस्वीरें दोबारा बनाएँ।
+
 मूल फ़ाइलों में बदलाव के बाद नई ऑफ़लाइन कॉपी बनाने के लिए इस फ़ोल्डर में `node tools/portable.cjs` चलाएँ।
 
 Chrome में स्वचालित जाँच के लिए पहले `npm ci --prefix tools` और फिर `node tools/check.cjs` चलाएँ।

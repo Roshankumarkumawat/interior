@@ -12,8 +12,9 @@ function inline(source) {
 }
 
 const page = read("index.html")
-  .replace(/ srcset="[^"]+" sizes="[^"]+"/g, "")
-  .replace(/  <link rel="preload".*\n/, "")
+  .replace(/^\s*<source [^>]+>/gm, "")
+  .replace(/(data-src|src)="assets\/images\/screen\/[^"]+" data-full="([^"]+)"/g, '$1="$2"')
+  .replace(/ data-thumb="[^"]+"/g, "")
   .replace('  <script defer src="site.js"></script>', "")
   .replace('<link rel="stylesheet" href="style.css">', () => "<style>\n" + read("style.css") + "\n</style>");
 const notices = ["cormorant-garamond", "dm-sans"].map(font => read("assets/fonts/" + font + "-LICENSE.txt")).join("\n");

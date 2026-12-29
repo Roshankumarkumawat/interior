@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "playwright-core": "^1.51.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
   }
 }

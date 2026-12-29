@@ -67,7 +67,9 @@ menu.addEventListener("click", event => {
   setMenu(opening);
   if (opening && event.detail === 0) links[0].focus();
 });
-compact.addEventListener("change", () => setMenu(false));
+const resetMenu = () => setMenu(false);
+if (compact.addEventListener) compact.addEventListener("change", resetMenu);
+else compact.addListener(resetMenu);
 document.addEventListener("click", event => {
   if (!menu.contains(event.target)) setMenu(false);
 });
@@ -85,8 +87,9 @@ setMenu(false);
 function syncHeader() {
   header.classList.toggle("scrolled", window.scrollY > 35);
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const active = atEnd ? sections.length - 1 :
-    sections.findLastIndex(section => section.getBoundingClientRect().top <= header.offsetHeight + 48);
+  let active = sections.length - 1;
+  const edge = header.offsetHeight + 48;
+  while (!atEnd && active > 0 && sections[active].getBoundingClientRect().top > edge) active--;
   links.forEach((link, i) => {
     if (i === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -105,31 +108,99 @@ const lights = hero.querySelectorAll("[data-light]");
 let current = 0;
 let daylight = false;
 
-function roomImage(index) {
-  return scenes[index].children[daylight ? 1 : 0];
+function loadImage(image) {
+  if (!image.dataset.src) return;
+  const source = image.parentElement.querySelector("source[data-srcset]");
+  if (source) {
+    source.srcset = source.dataset.srcset;
+    source.removeAttribute("data-srcset");
+  }
+  image.src = image.dataset.src;
+  image.removeAttribute("data-src");
 }
+
+// Retry the original WebP if a small rendition is unavailable.
+function useOriginal(image) {
+  if (!image.dataset.full || image.getAttribute("src") === image.dataset.full) return false;
+  const source = image.parentElement.querySelector("source");
+  if (source) source.removeAttribute("srcset");
+  image.src = image.dataset.full;
+  return true;
+}
+
+const belowFold = document.querySelectorAll("img[loading=lazy][data-src]");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      loadImage(target);
+    }
+  }, { rootMargin: "140px 0px" });
+  belowFold.forEach(image => observer.observe(image));
+} else {
+  belowFold.forEach(loadImage);
+}
+
+function roomImage(index) {
+  return scenes[index].querySelectorAll("img")[daylight ? 1 : 0];
+}
+
+// Keep the previous photograph on screen until the requested one is ready.
+function displayScene() {
+  const selected = roomImage(current);
+  loadImage(selected);
+  if (!selected.complete || !selected.naturalWidth) {
+    hero.setAttribute("aria-busy", "true");
+    return;
+  }
+  hero.removeAttribute("aria-busy");
+  scenes.forEach((scene, index) => {
+    scene.classList.toggle("active", index === current);
+    scene.setAttribute("aria-hidden", String(index !== current));
+    scene.querySelectorAll("img").forEach(image => {
+      if (index === current) image.classList.toggle("visible", image === selected);
+      image.setAttribute("aria-hidden", String(image !== selected));
+    });
+  });
+}
+
+hero.querySelectorAll(".scene img").forEach(image => {
+  image.addEventListener("load", () => {
+    if (image === roomImage(current)) displayScene();
+  });
+});
+document.addEventListener("error", event => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || useOriginal(image)) return;
+  if (image === roomImage(current)) hero.removeAttribute("aria-busy");
+}, true);
+const first = roomImage(0);
+if (first.complete && !first.naturalWidth) useOriginal(first);
 
 lights.forEach(button => button.addEventListener("click", () => {
   daylight = button.dataset.light === "day";
-  hero.classList.toggle("day", daylight);
   lights.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
-  scenes.forEach(scene => {
-    scene.children[0].setAttribute("aria-hidden", String(daylight));
-    scene.children[1].setAttribute("aria-hidden", String(!daylight));
-  });
+  displayScene();
 }));
+
+function updateThumbnail() {
+  if (compact.matches) return;
+  const card = cards[current].querySelector("img");
+  thumbnail.dataset.full = card.dataset.full || "";
+  thumbnail.src = card.dataset.thumb || card.dataset.src || card.src;
+}
+if (compact.addEventListener) compact.addEventListener("change", updateThumbnail);
+else compact.addListener(updateThumbnail);
 
 function changeSlide(step) {
   current = (current + step + projects.length) % projects.length;
   const project = projects[current];
-  scenes.forEach((scene, index) => {
-    scene.classList.toggle("active", index === current);
-    scene.setAttribute("aria-hidden", String(index !== current));
-  });
+  displayScene();
   document.querySelector("#index").textContent = String(current + 1).padStart(2, "0");
   document.querySelector(".track").style.setProperty("--offset", (current * 100) + "%");
   featured.dataset.project = current;
-  thumbnail.src = cards[current].querySelector("img").currentSrc || cards[current].querySelector("img").src;
+  updateThumbnail();
   featured.querySelector(".project-name").textContent = project.title;
   featured.querySelector(".location").textContent = project.city + " · " + project.rooms[0].name;
 }
@@ -159,9 +230,18 @@ const roomPhoto = document.querySelector("#room-photo");
 const photo = document.querySelector("#photo");
 const fullPhoto = photo.querySelector("img");
 gallery.querySelector(".enlarge").addEventListener("click", () => {
+  fullPhoto.dataset.full = roomPhoto.dataset.full || "";
   fullPhoto.src = roomPhoto.src;
   fullPhoto.alt = roomPhoto.alt;
   photo.showModal();
+  if (roomPhoto.dataset.full) {
+    const original = new Image();
+    const preview = roomPhoto.src;
+    original.onload = () => {
+      if (photo.open && fullPhoto.src === preview) fullPhoto.src = original.src;
+    };
+    original.src = roomPhoto.dataset.full;
+  }
 });
 fullPhoto.addEventListener("click", () => photo.close());
 const roomButtons = gallery.querySelectorAll("[data-view]");
@@ -178,7 +258,8 @@ function showRoom(index) {
   });
   gallery.classList.toggle("portrait", index === 1);
   const image = index === 0 ? roomImage(projectIndex) : cards[projectIndex].querySelector("img");
-  roomPhoto.src = image.src;
+  roomPhoto.dataset.full = image.dataset.full || "";
+  roomPhoto.src = image.dataset.src || image.src;
   roomPhoto.alt = image.alt;
   document.querySelector("#room-description").textContent = room.description;
   const materials = room.palette.map(([name, color]) => {
@@ -228,12 +309,14 @@ document.querySelectorAll("dialog").forEach(dialog => {
 // Use the same local photos in both the site and the single-file preview.
 const servicePhoto = document.querySelector(".service-photo img");
 const services = document.querySelectorAll(".services details");
-const serviceImages = [servicePhoto, scenes[2].firstElementChild, cards[2].querySelector("img"), document.querySelector("#studio img")];
-const serviceSources = serviceImages.map(image => image.src);
+const serviceImages = [servicePhoto, scenes[2].querySelector("img"), cards[2].querySelector("img"), document.querySelector("#studio img")];
+const serviceSources = serviceImages.map(image => ({ src: image.dataset.src || image.src, full: image.dataset.full || "" }));
 services.forEach((item, index) => {
   item.addEventListener("toggle", () => {
-    if (!item.open) return;
-    servicePhoto.src = serviceSources[index];
+    if (!item.open || index === Number(servicePhoto.dataset.service || 0)) return;
+    servicePhoto.removeAttribute("data-src");
+    servicePhoto.dataset.full = serviceSources[index].full;
+    servicePhoto.src = serviceSources[index].src;
     servicePhoto.dataset.service = index;
   });
 });
