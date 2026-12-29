@@ -1,5 +1,5 @@
 const sharp = require("sharp");
-const { mkdirSync } = require("node:fs");
+const { mkdirSync, readFileSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 const root = join(__dirname, "..", "assets", "images");
 const rooms = { salon: .73, bedroom: .61, kitchen: .64 };
@@ -13,6 +13,15 @@ async function build() {
     const file = name + ".webp";
     const source = sharp(join(root, file));
     const {width, height} = await source.metadata();
+    if (name === "salon") {
+      // Keep a small first frame in the page even if the network drops during image loading.
+      const preview = await source.clone().resize(400).webp({ quality: 42, effort: 6 }).toBuffer();
+      const index = join(root, "..", "..", "index.html");
+      const page = readFileSync(index, "utf8");
+      const scene = /<div class="scene active"(?: style="background-image: url\(data:image\/webp;base64,[^"]+\)")?>/;
+      if (!scene.test(page)) throw Error("Cannot find the initial scene");
+      writeFileSync(index, page.replace(scene, '<div class="scene active" style="background-image: url(data:image/webp;base64,' + preview.toString("base64") + ')">'));
+    }
     const view = await source.clone().resize({ width: width > height ? 1600 : 800, withoutEnlargement: true })
       .webp({ quality: 80, effort: 5 }).toFile(join(root, "screen", file));
     console.log(name, view.size);

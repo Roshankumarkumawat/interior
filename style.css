@@ -88,6 +88,8 @@ nav a:is([aria-current], :hover)::before { transform: rotate(45deg) scale(1); }
 .scenes, .scenes::after, .scene, .scene img { position: absolute; inset: 0; }
 .scenes { overflow: hidden; z-index: -1; }
 .scene { opacity: 0; transition: opacity 1s var(--ease); }
+.scene:first-child { background-size: cover; background-position: 47% 55%; }
+.scene img.unavailable { visibility: hidden; }
 .scene img { height: 100%; object-fit: cover; object-position: 47% 55%; opacity: 0; transition: opacity .45s var(--ease); }
 .scene:nth-child(2) img { object-position: 61% 53%; }
 .scene:nth-child(3) img { object-position: 64% 52%; }
@@ -280,6 +282,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 1px
 @media (max-aspect-ratio: 1/1) {
   .scenes { background: radial-gradient(100% 45% at 100% 35%, #473429, transparent); }
   .scene { top: 22%; -webkit-mask-image: linear-gradient(to bottom, transparent, black 39%); mask-image: linear-gradient(to bottom, transparent, black 39%); }
+  .scene:first-child { background-position: 73% 50%; }
   .scene:first-child img { object-position: 73% 50%; }
   .intro { align-self: start; padding: clamp(70px, 10svh, 120px) 0 0; }
   h1 { font-size: clamp(80px, 13vw, 136px); }

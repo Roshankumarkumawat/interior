@@ -146,10 +146,22 @@ function roomImage(index) {
   return scenes[index].querySelectorAll("img")[daylight ? 1 : 0];
 }
 
+// Retry once after a temporary connection reset, or when the device comes back online.
+const failedPhotos = new Set();
+function retryPhoto(image) {
+  if (navigator.onLine && failedPhotos.has(image) && image.complete) image.src = image.src;
+}
+window.addEventListener("online", () => failedPhotos.forEach(retryPhoto));
+
 // Keep the previous photograph on screen until the requested one is ready.
 function displayScene() {
   const selected = roomImage(current);
   loadImage(selected);
+  if (failedPhotos.has(selected)) {
+    retryPhoto(selected);
+    hero.removeAttribute("aria-busy");
+    return;
+  }
   if (!selected.complete || !selected.naturalWidth) {
     hero.setAttribute("aria-busy", "true");
     return;
@@ -172,8 +184,16 @@ hero.querySelectorAll(".scene img").forEach(image => {
 });
 document.addEventListener("error", event => {
   const image = event.target;
-  if (!(image instanceof HTMLImageElement) || useOriginal(image)) return;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.full || useOriginal(image)) return;
   if (image === roomImage(current)) hero.removeAttribute("aria-busy");
+  if (failedPhotos.has(image)) return;
+  failedPhotos.add(image);
+  image.classList.add("unavailable");
+  image.addEventListener("load", () => {
+    failedPhotos.delete(image);
+    image.classList.remove("unavailable");
+  }, {capture: true, once: true});
+  setTimeout(() => retryPhoto(image), 2500);
 }, true);
 const first = roomImage(0);
 if (first.complete && !first.naturalWidth) useOriginal(first);
