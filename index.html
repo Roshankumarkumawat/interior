@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161310">
+  <meta name="description" content="Explore luxury home interiors by R3 Interior, from a sunlit courtyard house to a coastal retreat. Discover rooms, materials and residential design services.">
+  <title>R3 Interior — Luxury Home Interiors</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/images/salon.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M5.5 4H20v14.5"/></symbol>
+    <symbol id="next" viewBox="0 0 28 20"><path d="M1 10h25m-8-8 8 8-8 8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4M17.6 17.6 20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.6A9.3 9.3 0 0 1 9.4 3.1a9.3 9.3 0 1 0 11.5 11.5Z"/><path d="M17.5 3v6m-3-3h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="rule" viewBox="0 0 66 12"><path d="M0 6h50m1 0 6-4 6 4-6 4Z" fill="none"/><path d="m55 6 2-1.5L59 6l-2 1.5Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" aria-label="R3 Interior home" href="#home">
+        <img src="assets/mark.svg" alt="R3" width="60" height="46">
+        <span>Interior</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#studio">Our Studio</a>
+      </nav>
+      <button class="button outline" data-start>Start a Project <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
+      <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-label="Featured interiors" aria-roledescription="carousel">
+      <div class="scenes">
+        <div class="scene active">
+          <img width="1672" height="941" src="assets/images/salon.webp" fetchpriority="high" alt="A wave of glowing crystal leaves above an ivory sofa and a marble fireplace at dusk">
+          <img width="1672" height="941" src="assets/images/salon-day.webp" fetchpriority="low" aria-hidden="true" alt="Sunlight falls through the garden onto the veined marble wall behind the ivory sofa">
+        </div>
+        <div class="scene" aria-hidden="true">
+          <img width="1672" height="941" src="assets/images/bedroom-dusk.webp" fetchpriority="low" alt="Amber pendants light a fluted walnut headboard as dusk settles over the palms">
+          <img width="1672" height="941" src="assets/images/bedroom.webp" fetchpriority="low" aria-hidden="true" alt="An airy bedroom with ivory linen and a fluted walnut headboard overlooking palms">
+        </div>
+        <div class="scene" aria-hidden="true">
+          <img width="1672" height="941" src="assets/images/kitchen-dusk.webp" fetchpriority="low" alt="Glass pendants illuminate a marble island looking out over city lights">
+          <img width="1672" height="941" src="assets/images/kitchen.webp" fetchpriority="low" aria-hidden="true" alt="An open kitchen with a sculpted marble island and hand-finished wooden stools">
+        </div>
+      </div>
+      <div class="wrap hero-contents">
+        <div class="intro">
+          <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Luxury Interior Design</p>
+          <h1>The art of<br><em>fine living.</em></h1>
+          <a class="button solid" href="#projects">Explore Projects <svg class="icon long" aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div class="hero-base">
+          <div class="controls">
+            <button class="circle" data-slide="-1" aria-label="Previous interior"><svg class="icon long reverse" aria-hidden="true"><use href="#next"/></svg></button>
+            <button class="circle" data-slide="1" aria-label="Next interior"><svg class="icon long" aria-hidden="true"><use href="#next"/></svg></button>
+            <span class="progress" aria-hidden="true"><b id="index">01</b><span class="track"></span>03</span>
+          </div>
+          <div class="lighting" role="group" aria-label="Room lighting">
+            <button data-light="day" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Day</button>
+            <button data-light="dusk" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>Dusk</button>
+          </div>
+          <div class="featured" aria-live="polite" aria-atomic="true">
+            <button id="featured-project" data-project="0">
+              <img id="detail-preview" alt="" width="86" height="60">
+              <span><span class="project-name">Aranya House</span><span class="location">Jaipur · Living Room</span></span>
+              <svg class="icon" aria-hidden="true"><use href="#ne"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap section">
+      <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Residential concepts<svg class="rule reverse" aria-hidden="true"><use href="#rule"/></svg></p>
+      <h2>Selected <em>residences</em></h2>
+      <div class="portfolio">
+        <button class="project" data-project="0" data-room="1">
+          <span class="frame"><img src="assets/images/dining.webp" srcset="assets/images/dining-720.webp 720w, assets/images/dining.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Cane dining chairs beneath glass pendants in a sunlit courtyard villa"></span>
+          <span class="project-label"><span>Aranya House <small>Jaipur &nbsp; / &nbsp; Courtyard Villa</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+        </button>
+        <button class="project" data-project="1" data-room="1">
+          <span class="frame"><img src="assets/images/bath.webp" srcset="assets/images/bath-720.webp 720w, assets/images/bath.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Carved stone tub beside a secluded tropical garden"></span>
+          <span class="project-label"><span>Palm Retreat <small>Goa &nbsp; / &nbsp; Coastal Home</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+        </button>
+        <button class="project" data-project="2" data-room="1">
+          <span class="frame"><img src="assets/images/study.webp" srcset="assets/images/study-720.webp 720w, assets/images/study.webp 1122w" sizes="(max-width: 710px) 90vw, 29vw" width="1122" height="1402" loading="lazy" alt="Leather reading chair and a brass lamp by a city window"></span>
+          <span class="project-label"><span>Skyline Residence <small>Mumbai &nbsp; / &nbsp; Penthouse</small></span><svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section id="services">
+      <div class="wrap section split">
+        <div class="service-photo" aria-hidden="true">
+          <img src="assets/images/living.webp" width="1672" height="941" loading="lazy" alt="">
+        </div>
+        <div class="services">
+          <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Our expertise</p>
+          <h2>Design <em>services</em></h2>
+          <details name="service" open>
+            <summary><span>01</span>Full Home Interiors</summary>
+            <p>We plan how the rooms connect, test furniture layouts and draw up lighting and finish plans. You can see the entire home in 3D before work begins.</p>
+          </details>
+          <details name="service">
+            <summary><span>02</span>Kitchens &amp; Wardrobes</summary>
+            <p>We map the things you reach for each day, then design cabinetry around them. Detailed drawings show worktop heights, storage, hardware and finishes.</p>
+          </details>
+          <details name="service">
+            <summary><span>03</span>Furniture &amp; Styling</summary>
+            <p>We work with the pieces you already love and select furniture, rugs, curtains, lighting and art to bring a room together.</p>
+          </details>
+          <details name="service">
+            <summary><span>04</span>Renovation Planning</summary>
+            <p>We walk through the existing layout to decide what to keep, repair or change. The plan covers revised drawings, material choices and the order of work on site.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section split" id="studio">
+      <img loading="lazy" src="assets/images/studio.webp" srcset="assets/images/studio-720.webp 720w, assets/images/studio.webp 1122w" sizes="(max-width: 840px) 90vw, 40vw" width="1122" height="1402" alt="Walnut, marble and fabric samples arranged on a designer’s table beside a pencil sketch">
+      <div>
+        <p class="eyebrow"><svg class="rule" aria-hidden="true"><use href="#rule"/></svg>Our studio</p>
+        <h2>How do you<br> <em>live at home?</em></h2>
+        <p>That’s the first question we ask at R3 Interior. A favourite chair in the morning sun or a kitchen where everyone gathers can shape an entire floor plan.</p>
+        <p>We lay out samples of stone, timber and fabric together in the light of your room. You can feel the weave, follow the grain and see how the colours change through the day.</p>
+        <button class="button dark" data-start>Start a Project <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#home" aria-label="R3 Interior home"><img src="assets/mark.svg" width="60" height="46" alt="R3"><span>Interior</span></a>
+      <p>R3 Interior &nbsp; · &nbsp; AI concept visualisations</p>
+      <a href="#home">Back to top <svg class="icon up" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <button class="circle close" aria-label="Close project" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="gallery-layout">
+      <div class="gallery-image">
+        <img alt="" id="room-photo">
+        <button class="enlarge circle" aria-label="View full photograph"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="gallery-notes">
+        <p class="eyebrow" id="gallery-city"></p>
+        <h2 id="gallery-title"></h2>
+        <div class="room-switch" aria-label="Choose room" role="group">
+          <button data-view="0"></button>
+          <button data-view="1"></button>
+        </div>
+        <p id="room-description" aria-live="polite"></p>
+        <ul id="materials" aria-label="Material palette"></ul>
+        <button class="text-link" id="next-project">Next Project <svg class="icon long" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="photo" aria-label="Full photograph">
+    <button class="circle close" aria-label="Close photograph" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <img alt="">
+  </dialog>
+  <dialog id="start" aria-labelledby="brief-title">
+    <button class="circle close" aria-label="Close project brief"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="brief">
+      <p class="eyebrow">R3 Interior</p>
+      <h2 id="brief-title">Start a <em>project</em></h2>
+      <form id="planner">
+        <p>Create a short brief to keep or share with a designer. Your answers stay on this device.</p>
+        <div class="fields">
+          <label>City
+            <input name="city" placeholder="Your city" autocomplete="address-level2" maxlength="80" required pattern=".*\S.*" autofocus>
+          </label>
+          <label>Home type
+            <select name="home">
+              <option>Apartment</option><option>Independent house</option><option>Villa</option>
+              <option>Penthouse</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Design service
+          <select name="service">
+            <option>Full Home Interiors</option><option>Kitchens &amp; Wardrobes</option>
+            <option>Furniture &amp; Styling</option><option>Renovation Planning</option>
+            <option>Help me choose</option>
+          </select>
+        </label>
+        <label>What would you like to change? <span>(optional)</span>
+          <textarea name="notes" rows="3" maxlength="900" placeholder="Tell us about your rooms, favourite materials or timeline."></textarea>
+        </label>
+        <button class="button dark" type="submit">Create Brief <svg class="icon long" aria-hidden="true"><use href="#next"/></svg></button>
+      </form>
+      <div id="brief-result" hidden>
+        <p id="summary" tabindex="-1"></p>
+        <div class="actions">
+          <a class="button dark" id="save" download="R3-Interior-Brief.txt">Download Brief</a>
+          <button class="text-link" id="copy">Copy Brief</button>
+          <button class="text-link" id="edit">Edit</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
